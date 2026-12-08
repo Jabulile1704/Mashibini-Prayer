@@ -107,3 +107,66 @@ Accepted knowingly and for a month.
 **When the credit lapses**, the expected action is to delete the resource
 group and remove the Function URL from the config. The app should need no
 code change for that, and if it does, term 3 was not honoured.
+
+---
+
+## Amendment, 2026-12-08 — the day before the credit lapses (#170)
+
+Thirty days from this ADR is 9 December. Two things were checked rather
+than remembered.
+
+### Term 3 holds, and nobody had ever tested it
+
+This ADR wrote its own test and left it as a sentence:
+
+> The suite runs with no `RemoteFiles` at all, and every feature passes. If
+> a test ever needs Azure to be present, term 3 has been broken.
+
+Run for the first time today, by deleting `azure_files.dart`,
+`remote_files.dart` and their suite outright: `flutter analyze` clean, and
+**873 tests pass** — every one except the eleven that test the thing
+deleted. Term 3 is honoured.
+
+It is now a standing check rather than a sentence
+(`test/architecture/azure_is_disposable_test.dart`). It cannot delete the
+files, so it refuses the thing that would make deleting them fail: a
+mention of Azure anywhere in `lib/` outside the seam, or in any test but
+the seam's own. A fourth case asserts the seam still exists, so the other
+three cannot pass by having nothing to find.
+
+### "Delete the resource group" now names the wrong thing
+
+The instruction above reads:
+
+> **When the credit lapses**, the expected action is to delete the resource
+> group and remove the Function URL from the config.
+
+The subscription holds exactly one resource group and one resource:
+
+```text
+Name                    ResourceGroup    Type
+jm-mashibini-portfolio  rg-portfolio     Microsoft.Web/staticSites
+```
+
+**No Function App. No Storage Account.** The SAS Function was never
+deployed, which confirms Day 30's account of the authorisation bug as wrong
+code rather than an exposure — now from the live subscription rather than
+from memory.
+
+So there is nothing of this spike to delete, and `rg-portfolio` holds a
+static site that has nothing to do with it. Following this ADR's own
+instruction on the day it specified would destroy something it was never
+written about.
+
+**The instruction is withdrawn.** What replaces it is a question for the
+owner rather than a date: the spike left no infrastructure, so lapsing
+costs nothing, and whether `rg-portfolio` should exist is a separate
+decision about a separate thing.
+
+### What that leaves
+
+The code stays for now. It is disposable by test rather than by assertion,
+it costs one file in `lib/` and eleven tests, and `authz.ts` carries the
+fix from #133 whether or not anything ever deploys it. Removing it is a
+tidy-up, not a deadline.
+

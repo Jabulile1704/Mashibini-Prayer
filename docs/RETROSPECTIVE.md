@@ -606,6 +606,63 @@ The habit worth keeping is smaller than a check: **a test count is only
 meaningful against a baseline measured on the other branch, and when it
 disagrees, measure rather than explain.**
 
+### A twelfth: the instruction written in advance was armed, not inert
+
+Day 39, the day before the Azure credit lapses. ADR-024 had pre-decided
+what to do:
+
+> **When the credit lapses**, the expected action is to delete the resource
+> group and remove the Function URL from the config.
+
+Correct when written. Checked against the live subscription today, it names
+one resource group, `rg-portfolio`, holding one resource —
+`jm-mashibini-portfolio`, a static web app that has nothing to do with the
+spike. The spike deployed **no infrastructure at all**: no Function App, no
+Storage Account.
+
+So following the ADR's own instruction, on the date the ADR specified,
+would have destroyed something it was never written about.
+
+This is Day 31's species with the safety off. There, correct analysis sat
+in prose with nothing able to act on it, and the cost was that nothing
+happened. Here the prose is an instruction with a date, and the cost of
+acting on it is the wrong thing deleted.
+
+| | The written-down decision | What acting on it does |
+|:--|:--|:--|
+| Day 31 | drop the field when sync arrives | nothing — nobody read it |
+| Day 39 | delete the resource group when the credit lapses | **deletes a resource the decision was not about** |
+
+So the generalisation is narrower than "documents go stale": **a decision
+that names a thing rather than a property will, in time, name a different
+thing.** "The resource group" was unambiguous when there was one and it was
+the spike's. The words did not change; the world did.
+
+A pre-made decision with a date on it deserves the same treatment as a
+cached value: re-read what it points at before acting, and prefer naming
+the property — *the resources this spike created* — over naming the
+container they happened to be in.
+
+### And the same day, term 3 was finally tested
+
+ADR-024 also wrote its own test as a sentence — *"the suite runs with no
+`RemoteFiles` at all, and every feature passes"* — and nothing ran it for
+six weeks.
+
+Run by deleting the files outright: analyze clean, 873 of 884 tests pass,
+the eleven missing being the suite for the deleted thing. **Term 3 was
+honoured the whole time.** That is the good outcome, and it was
+indistinguishable from the bad one until somebody checked.
+
+It is a standing check now, and the interesting part is what it cannot do.
+A suite cannot delete its own files, so the honest test is not expressible.
+What is expressible is the condition that would make the deletion fail — a
+mention of Azure outside its seam — plus a fourth case asserting the seam
+still exists, so the other three cannot pass by having nothing to find.
+
+**When the real test cannot be automated, automate its precondition and say
+in the file that that is what you did.**
+
 ### PR hygiene has caught eight mistakes, and three are repeats
 
 | Day | What it caught |

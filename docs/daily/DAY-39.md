@@ -114,6 +114,35 @@ owner's, not this ADR's.
 somebody's site because a six-week-old document said to is not the sort of
 thing to do on a schedule.
 
+## And the gate went off while I was writing about gates
+
+The pull request for all of the above added a test file and three
+documents. The CVE gate turned it red.
+
+| Package | Advisories | Worst | Where |
+|:--|--:|--:|:--|
+| `websocket-driver` 0.7.5 | 8 | **9.1** | `test/rules`, via the Firebase harness |
+| `fast-xml-parser` 5.12.0 | 1 | 5.3 | `azure/sas-function`, via `@azure/storage-blob` |
+
+All nine published upstream in the fortnight since anything last ran. Both
+packages are transitive with no direct upgrade, so both are pinned with
+`overrides` — the same move `@grpc/grpc-js` needed on Day 30, and the same
+honest description: a dependency pins a version with a published hole and
+we are refusing to run it.
+
+The timing is the point. **Nothing in this repository changed. Nobody
+deployed anything. For two weeks it was carrying a 9.1**, and the only
+reason that is a line in a daily log rather than a thing nobody knows is a
+job added on Day 30 to answer a question the owner asked once.
+
+It is also the first time the CVE gate has failed on something that was not
+put there by the commit under test, which is what N9 was actually for.
+
+Forcing a transport library from 0.7 to 0.8 under a test harness is exactly
+the kind of override that breaks what it protects, so that claim was not
+made from the lockfile: CI's `Security rules` job ran the twenty-eight
+emulator tests against the new resolution and passed.
+
 ## What happens to the Azure code
 
 It stays. It is disposable by test rather than by assertion now, it costs

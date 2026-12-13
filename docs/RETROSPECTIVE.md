@@ -732,6 +732,31 @@ was worked in bursts of several hours, not in a steady hour a day. That is
 worth stating plainly rather than letting the contribution graph imply a
 discipline that was not there.
 
+> **Measured again on 13 December (Day 40).** The paragraph above is the
+> v1.0.1 figure and is left as written; this is the shape of the whole
+> thing, counted rather than remembered.
+>
+> | | |
+> |:--|--:|
+> | Commits | 242 |
+> | Days with a commit | 30 |
+> | Span | 7 Sep – 8 Dec, 93 calendar days |
+> | Busiest day | 30 October, **29 commits** |
+> | Days with exactly one commit | 3 |
+> | Days with ten or more | 8 |
+>
+> The first commit is 7 September and says `Initial commit`. Nothing
+> followed it for **41 days**. Real work runs 19 October to 8 December —
+> 51 days, with commits on 29 of them.
+>
+> The longest silence inside that is **12 days**, 25 November to 8
+> December. The next three are four days, two days, two days.
+>
+> So the shape is unchanged and more pronounced: eight days carry ten or
+> more commits and three carry one. It was worked in sittings. The original
+> paragraph's point stands, and a graph showing thirty filled squares out of
+> ninety-three would still imply a rhythm that did not exist.
+
 ## What I would do differently
 
 1. **Use the thing on a device every day**, not at the end of a story. Four of

@@ -47,6 +47,32 @@ Types: `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`, `ci`, `chore`
 - One logical change per commit. If the body needs the word "and", it is probably two commits.
 - A commit that only passes CI because of an unrelated change does not belong in the same commit.
 
+## Who the commits are from
+
+A fresh clone takes `user.email` from your global git config, and if that is
+not an address GitHub knows, **the commit does not count as a contribution
+at all** — it shows in the log and nowhere else.
+
+That happened here. 238 commits are authored
+`149479613+Jabulile1704@users.noreply.github.com`; four are authored
+`jabu.mashibs@icloud.com`, because at some point the repository stopped
+having a local override and fell back to the global one. Those four are the
+Day 38 README and all three of Day 39 — two working days that may be
+attributed to nobody.
+
+So, after cloning:
+
+```bash
+git config --local user.email "149479613+Jabulile1704@users.noreply.github.com"
+```
+
+The already-made commits do not need rewriting, and rewriting them would
+mean force-pushing a protected default branch to repair a cosmetic record.
+Adding `jabu.mashibs@icloud.com` to the GitHub account and verifying it
+credits them retroactively, which is the cheaper and more honest fix:
+the history says who did the work, and the account says those are the same
+person.
+
 ## Pull requests
 
 Every PR must:
